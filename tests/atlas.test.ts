@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPlaces, initialView, places, project, routes, zoomTo } from '../src/places.ts';
+import { filterPlaceEvents, filterPlaces, initialView, places, project, routes, zoomTo } from '../src/places.ts';
 
 test('localiza eventos por descrição e respeita os demais filtros', () => {
   assert.ok(filterPlaces('naufragio', '', 'Paulo').some(place => place.id === 'malta'));
@@ -40,4 +40,23 @@ test('busca referências nas passagens do mesmo evento filtrado', () => {
   assert.deepEqual(filterPlaces('atos 27:3', '', 'Paulo').map(item => item.name), ['Sidom']);
   assert.deepEqual(filterPlaces('atos 27:3', 'Israel e Judá', ''), []);
   assert.deepEqual(filterPlaces('atos 27:3', '', 'Davi'), []);
+});
+
+test('a ficha exibe apenas os eventos que corresponderam à busca', () => {
+  const jerusalem = filterPlaces('pentecostes', '', '')[0];
+  assert.equal(jerusalem.id, 'jerusalem');
+  assert.deepEqual(filterPlaceEvents(jerusalem, '  PENTECOSTES  ', '', '').map(event => event.reference), [
+    'Atos 2:1–21',
+  ]);
+  assert.deepEqual(filterPlaceEvents(jerusalem, 'pentecostes', '', 'Davi'), []);
+  assert.deepEqual(filterPlaceEvents(jerusalem, '2 Samuel', 'Israel e Judá', 'Davi').map(event => event.reference), [
+    '2 Samuel 5:6–10',
+  ]);
+});
+test('buscar pelo lugar mantém os eventos compatíveis com os outros filtros', () => {
+  const jerusalem = places.find(place => place.id === 'jerusalem')!;
+  assert.deepEqual(filterPlaceEvents(jerusalem, 'jerusalem', '', ''), jerusalem.events);
+  assert.deepEqual(filterPlaceEvents(jerusalem, 'judeia', 'Primeiras comunidades', 'Pedro').map(event => event.reference), [
+    'Atos 2:1–21',
+  ]);
 });

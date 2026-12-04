@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import Map from './Map.tsx';
-import { filterPlaces, initialView, people, periods, places, routes, sources } from './places.ts';
+import { filterPlaceEvents, filterPlaces, initialView, people, periods, places, routes, sources } from './places.ts';
 
 export default function App() {
   const [text, setText] = useState('');
@@ -53,7 +53,7 @@ export default function App() {
         {current && <section className="panel stack" aria-label="Ficha do local">
           <div><h2>{current.name}</h2><div className="tags"><span className="tag">{current.status}</span><span className="tag">{current.region}</span></div></div>
           <small>{current.at[1].toFixed(3)}° N · {current.at[0].toFixed(3)}° E</small>
-          <ul className="list">{current.events.filter(item => (!period || item.period === period) && (!person || item.characters.includes(person))).map(item => <li className="subtle" key={item.reference}>
+          <ul className="list">{filterPlaceEvents(current, text, period, person).map(item => <li className="subtle" key={item.reference}>
             <strong>{item.reference}</strong><p>{item.description}</p><small>{item.period} · {item.characters.join(', ')}</small>
           </li>)}</ul>
           <a href={current.source}>{current.source === sources.geocoding ? 'Consultar conjunto de coordenadas' : 'Consultar identificação geográfica'}</a>

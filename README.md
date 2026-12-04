@@ -2,7 +2,7 @@
 
 **Navegação** · [Como executar](#como-executar) · [Exemplo de uso](#exemplo-de-uso) · [Limitações](#limitações) · [Código e estudo](docs/ENGENHARIA_REVERSA.md)
 
-Mapa navegável, lugares, filtros por período e personagem, eventos e três itinerários aproximados.
+Mapa navegável, lugares, filtros por período e personagem, eventos e três itinerários aproximados. Quando a busca encontra uma passagem ou descrição, a ficha mostra só os eventos que atendem aos filtros.
 
 ## Como executar
 
