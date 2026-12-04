@@ -81,15 +81,21 @@ export const routes = [
 export const people = [...new Set(places.flatMap(place => place.events.flatMap(item => item.characters)))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}+/gu, '').toLocaleLowerCase('pt-BR');
 
+function eventMatcher(place: Place, query: string, period: string, person: string) {
+  const placeMatches = normalize(place.name + ' ' + place.region).includes(query);
+  return (item: Event) =>
+    (placeMatches || normalize(item.reference + ' ' + item.description).includes(query)) &&
+    (!period || item.period === period) &&
+    (!person || item.characters.includes(person));
+}
+
+export function filterPlaceEvents(place: Place, text: string, period: string, person: string) {
+  return place.events.filter(eventMatcher(place, normalize(text.trim()), period, person));
+}
+
 export function filterPlaces(text: string, period: string, person: string) {
   const query = normalize(text.trim());
-  return places.filter(place => {
-    const placeMatches = normalize(place.name + ' ' + place.region).includes(query);
-    return place.events.some(item =>
-      (placeMatches || normalize(item.reference + ' ' + item.description).includes(query)) &&
-      (!period || item.period === period) &&
-      (!person || item.characters.includes(person)));
-  });
+  return places.filter(place => place.events.some(eventMatcher(place, query, period, person)));
 }
 
 export type View = { lon: number; lat: number; zoom: number };
