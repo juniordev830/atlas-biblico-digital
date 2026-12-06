@@ -60,3 +60,14 @@ test('buscar pelo lugar mantém os eventos compatíveis com os outros filtros', 
     'Atos 2:1–21',
   ]);
 });
+
+test('hífen, traços e espaços em intervalos de versículos selecionam o mesmo evento', () => {
+  const esperado = ['jerusalem'];
+  for (const busca of ['Atos 2:1–21', 'Atos 2:1-21', 'ATOS 2:1 - 21', 'Atos 2:1—21']) {
+    const locais = filterPlaces(busca, 'Primeiras comunidades', 'Pedro');
+    assert.deepEqual(locais.map(lugar => lugar.id), esperado, busca);
+    assert.deepEqual(filterPlaceEvents(locais[0], busca, 'Primeiras comunidades', 'Pedro')
+      .map(evento => evento.reference), ['Atos 2:1–21'], busca);
+    assert.deepEqual(filterPlaces(busca, 'Israel e Judá', 'Davi'), [], busca);
+  }
+});

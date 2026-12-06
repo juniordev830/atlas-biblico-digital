@@ -79,7 +79,11 @@ export const routes = [
     stops: ['cesareia', 'sidom', 'mira', 'bons-portos', 'malta', 'siracusa', 'regio', 'puteoli', 'roma'] },
 ] as const;
 export const people = [...new Set(places.flatMap(place => place.events.flatMap(item => item.characters)))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}+/gu, '').toLocaleLowerCase('pt-BR');
+const normalize = (text: string) => text.normalize('NFD')
+  .replace(/\p{M}+/gu, '')
+  .replace(/[‐‑‒–—−]/gu, '-')
+  .replace(/(\d)\s*-\s*(?=\d)/g, '$1-')
+  .toLocaleLowerCase('pt-BR');
 
 function eventMatcher(place: Place, query: string, period: string, person: string) {
   const placeMatches = normalize(place.name + ' ' + place.region).includes(query);
