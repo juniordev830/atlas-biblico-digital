@@ -71,3 +71,13 @@ test('hífen, traços e espaços em intervalos de versículos selecionam o mesmo
     assert.deepEqual(filterPlaces(busca, 'Israel e Judá', 'Davi'), [], busca);
   }
 });
+
+test('busca a mesma passagem quando a referência é colada com espaços extras', () => {
+  for (const busca of ['Atos   2 : 1 − 21', 'Atos\u00a02:\u00a01–21', 'Atos 2 :1-21']) {
+    const locais = filterPlaces(busca, 'Primeiras comunidades', 'Pedro');
+    assert.deepEqual(locais.map(lugar => lugar.id), ['jerusalem'], busca);
+    assert.deepEqual(filterPlaceEvents(locais[0], busca, 'Primeiras comunidades', 'Pedro')
+      .map(evento => evento.reference), ['Atos 2:1–21'], busca);
+    assert.deepEqual(filterPlaces(busca, 'Israel e Judá', 'Davi'), [], busca);
+  }
+});

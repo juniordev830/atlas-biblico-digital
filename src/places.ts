@@ -82,7 +82,8 @@ export const people = [...new Set(places.flatMap(place => place.events.flatMap(i
 const normalize = (text: string) => text.normalize('NFD')
   .replace(/\p{M}+/gu, '')
   .replace(/[‐‑‒–—−]/gu, '-')
-  .replace(/(\d)\s*-\s*(?=\d)/g, '$1-')
+  .replace(/(\d)\s*([:-])\s*(?=\d)/g, '$1$2')
+  .replace(/\s+/g, ' ')
   .toLocaleLowerCase('pt-BR');
 
 function eventMatcher(place: Place, query: string, period: string, person: string) {
