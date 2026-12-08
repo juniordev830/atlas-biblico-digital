@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Map from './Map.tsx';
 import { filterPlaceEvents, filterPlaces, initialView, people, periods, places, routes, sources } from './places.ts';
 
 export default function App() {
+  const searchInput = useRef<HTMLInputElement>(null);
   const [text, setText] = useState('');
   const [period, setPeriod] = useState('');
   const [person, setPerson] = useState('');
@@ -14,6 +15,14 @@ export default function App() {
   const routePlaces = useMemo(() => activeRoute?.stops.map(id => places.find(place => place.id === id)!) ?? [], [activeRoute]);
   const visible = activeRoute ? found.filter(place => routePlaces.some(stop => stop.id === place.id)) : found;
   const current = visible.find(place => place.id === selected) ?? visible[0];
+  function clearFilters() {
+    setText('');
+    setPeriod('');
+    setPerson('');
+    setRoute('');
+    searchInput.current?.focus();
+  }
+
   function focus(id: string) {
     const place = places.find(place => place.id === id)!;
     setSelected(id);
@@ -23,13 +32,18 @@ export default function App() {
   return <div className="stack">
     <section className="panel form">
       <div className="two collapse">
-        <label>Buscar lugar, região ou evento<input type="search" value={text} onChange={event => setText(event.target.value)} placeholder="Ex.: naufrágio" /></label>
+        <label>Buscar lugar, região ou evento<input ref={searchInput} type="search" value={text} onChange={event => setText(event.target.value)} placeholder="Ex.: naufrágio" /></label>
         <label>Período<select value={period} onChange={event => setPeriod(event.target.value)}><option value="">Todos os períodos</option>
           {periods.map(item => <option key={item}>{item}</option>)}</select></label>
         <label>Personagem<select value={person} onChange={event => setPerson(event.target.value)}><option value="">Todos os personagens</option>
           {people.map(item => <option key={item}>{item}</option>)}</select></label>
         <label>Rota histórica<select value={route} onChange={event => { setRoute(event.target.value); setView(initialView); }}><option value="">Sem itinerário</option>
           {routes.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
+      </div>
+      <div className="row">
+        <button type="button" disabled={!(text || period || person || route)} onClick={clearFilters}>
+          Limpar filtros
+        </button>
       </div>
     </section>
     <div className="split">
