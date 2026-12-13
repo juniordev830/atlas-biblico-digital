@@ -50,8 +50,13 @@ export default function App() {
       <section className="panel stack" id="mapa" tabIndex={-1}>
         <div className="row between"><h2>Mapa de lugares bíblicos</h2><small role="status">{visible.length} de {places.length} lugares</small></div>
         <Map visible={visible} route={routePlaces} selected={current?.id ?? ''} choose={setSelected} view={view} setView={setView} />
-        {activeRoute && <div className="subtle"><strong>{activeRoute.title} · {activeRoute.reference}</strong>
-          <p>{routePlaces.map(place => place.name).join(' → ')}</p></div>}
+        {activeRoute && <div className="subtle stack"><strong>{activeRoute.title} · {activeRoute.reference}</strong>
+          <ol className="row route-stops" aria-label="Paradas do itinerário">{routePlaces.map(place => <li key={place.id}>
+            <button type="button" disabled={!visible.some(item => item.id === place.id)}
+              aria-pressed={current?.id === place.id} onClick={() => focus(place.id)}>{place.name}</button>
+          </li>)}</ol>
+          {visible.length < routePlaces.length && <small>As paradas que não correspondem aos filtros ficam indisponíveis.</small>}
+        </div>}
         <div className="row">
           <small>Cartografia <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> · Pontos <a href="https://openbible.info/geo/">OpenBible.info</a></small>
         </div>

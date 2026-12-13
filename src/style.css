@@ -65,6 +65,7 @@ button.selection { width: 100%; text-align: left; }
 .muted, small { color: var(--muted); }
 .error { color: var(--danger); }
 .subtle { border: 1px solid var(--line); background: var(--inset); border-radius: 9px; padding: .72rem; min-width: 0; }
+.route-stops { margin: 0; padding-inline-start: 1.5rem; column-gap: 2.1rem; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .list > li { min-width: 0; overflow-wrap: anywhere; }
 blockquote { margin: .6rem 0; padding: .65rem .9rem; border-left: 3px solid var(--accent); background: var(--inset); }

@@ -24,6 +24,8 @@ npm run build
 
 Pesquise Jerusalém ou selecione a rota Cesareia a Roma e explore as paradas. Para buscar um intervalo de versículos, digite `Atos 2:1-21`: ele encontra a mesma passagem que `Atos 2:1–21`. Veja o [contrato da busca](docs/specs/busca-por-intervalo-de-versiculos.md).
 
+Com um itinerário selecionado, escolha uma parada numerada para centralizar o mapa e abrir sua ficha. As paradas ocultadas pelos filtros continuam no roteiro, mas ficam indisponíveis até limpar ou ajustar os filtros.
+
 Use **Limpar filtros** para limpar a busca, o período, o personagem e a rota juntos. O foco volta à busca, sem mudar a posição ou o zoom do mapa.
 
 ## Limitações
