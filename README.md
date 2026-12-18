@@ -32,6 +32,33 @@ Use **Limpar filtros** para limpar a busca, o período, o personagem e a rota ju
 
 As linhas ligam paradas citadas no texto e não reconstituem caminhos exatos. Algumas identificações são incertas ou tradicionais.
 
+## Mapa de arquitetura
+
+<!-- mapa-arquitetura: referencia-2026-12-17 -->
+
+A interface filtra o catálogo e passa lugares e itinerários ao mapa. O Canvas desenha o fundo e as rotas; botões HTML representam os marcadores.
+
+```mermaid
+flowchart TD
+  subgraph APP["Atlas no navegador"]
+    I("Entrada React<br/>src/main.tsx")
+    UI("Filtros, seleção e itinerários<br/>src/App.tsx")
+    MAP("Mapa Canvas e marcadores<br/>src/Map.tsx")
+    D("Catálogo, busca e projeção<br/>src/places.ts")
+    L("Contornos geográficos<br/>src/land.json")
+    I -->|"monta a interface"| UI
+    UI -->|"envia lugares e rota"| MAP
+    UI -->|"filtra eventos e lugares"| D
+    MAP -->|"projeta coordenadas"| D
+    MAP -->|"desenha contornos"| L
+  end
+  classDef card fill:#f1f3ff,stroke:#8b80ad,color:#222440;
+  class I,UI,MAP,D,L card;
+  style APP fill:#e4e8fb,stroke:#9b8cba,color:#232642;
+```
+
+Código e dados: [`src/main.tsx`](src/main.tsx) · [`src/App.tsx`](src/App.tsx) · [`src/Map.tsx`](src/Map.tsx) · [`src/places.ts`](src/places.ts) · [`src/land.json`](src/land.json).
+
 ## Arquitetura e fontes
 
 A interface usa React e TypeScript, com Vite para desenvolvimento e build. A lógica do domínio fica em módulos de `src/`, separados da interface, e os testes em `tests/`.
