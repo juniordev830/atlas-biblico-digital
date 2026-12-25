@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Map from './Map.tsx';
 import { filterPlaceEvents, filterPlaces, initialView, people, periods, places, routes, sources } from './places.ts';
 
@@ -15,6 +15,15 @@ export default function App() {
   const routePlaces = useMemo(() => activeRoute?.stops.map(id => places.find(place => place.id === id)!) ?? [], [activeRoute]);
   const visible = activeRoute ? found.filter(place => routePlaces.some(stop => stop.id === place.id)) : found;
   const current = visible.find(place => place.id === selected) ?? visible[0];
+  // When filtering narrows the list to a single place, keep its map marker
+  // and detail card together even if the previous zoom was far away.
+  const solePlace = visible.length === 1 ? visible[0] : undefined;
+  useEffect(() => {
+    if (!solePlace) return;
+    setSelected(solePlace.id);
+    setView(previous => ({ lon: solePlace.at[0], lat: solePlace.at[1], zoom: previous.zoom }));
+  }, [solePlace]);
+
   function clearFilters() {
     setText('');
     setPeriod('');
@@ -58,7 +67,7 @@ export default function App() {
           {visible.length < routePlaces.length && <small>As paradas que não correspondem aos filtros ficam indisponíveis.</small>}
         </div>}
         <div className="row">
-          <small>Cartografia <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> · Pontos <a href="https://openbible.info/geo/">OpenBible.info</a></small>
+          <small>Cartografia <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> · Pontos <a href="https://www.openbible.info/geo/data/merged.txt">OpenBible.info (2007)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · coordenadas adaptadas · <a href="./licenses/geodata.txt">Avisos</a></small>
         </div>
       </section>
       <aside className="stack">

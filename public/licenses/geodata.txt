@@ -1,0 +1,11 @@
+Atlas bíblico digital — dados geográficos
+
+Contornos: Natural Earth, domínio público, adaptados a contornos locais
+simplificados (src/land.json). https://www.naturalearthdata.com/about/terms-of-use/
+Pontos: OpenBible.info, Bible Geocoding, arquivo merged.txt (versão histórica de 2007).
+https://www.openbible.info/geo/data/merged.txt
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Adaptação: seleção dos 34 pontos, arredondamento a quatro casas decimais,
+nomes traduzidos, classificação, resumos e itinerários didáticos acrescentados.
+Nenhuma fotografia, texto integral da Bíblia ou mapa de serviço externo é incluído.
+Não implica endosso dos autores das fontes.
