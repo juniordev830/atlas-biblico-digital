@@ -26,7 +26,35 @@ Pesquise Jerusalém ou selecione a rota Cesareia a Roma e explore as paradas. Pa
 
 Com um itinerário selecionado, escolha uma parada numerada para centralizar o mapa e abrir sua ficha. As paradas ocultadas pelos filtros continuam no roteiro, mas ficam indisponíveis até limpar ou ajustar os filtros.
 
+Quando os filtros deixam um único lugar, o mapa o centraliza sem alterar o zoom, mesmo após navegar para outra região.
+
 Use **Limpar filtros** para limpar a busca, o período, o personagem e a rota juntos. O foco volta à busca, sem mudar a posição ou o zoom do mapa.
+
+## Distribuição local 1.0.0
+
+Atlas didático de 34 locais e três rotas em Chromium recente. Sem dados pessoais,
+conta, servidor de dados ou armazenamento persistente. Recarregar recupera a
+visão inicial; a posição pode ser restaurada pelo botão Visão geral. A instalação
+requer rede; o build local não consulta serviços externos automaticamente.
+
+```bash
+npm ci
+npm test
+npm run build
+npm audit --audit-level=moderate
+npx playwright-core install chromium
+npm run test:browser
+python3 -m unittest discover -s tests -p '*_test.py'
+python3 scripts/package.py ../atlas-1.0.0.zip
+```
+
+O pacote usa manifesto explícito, rejeita links simbólicos e não substitui arquivos.
+Extraia em outra pasta e repita instalação e testes. Sirva com
+`npm run preview -- --host 127.0.0.1`. Para rollback, extraia a versão anterior
+em pasta separada e repita o build. Sem migração de dados. Avisos MIT, OFL e
+geográficos estão em `dist/licenses/`. A suíte Chromium testa quatro larguras
+(320/390/768/1440 px), filtros, mapa, zoom, rotas e recuperação; mede a mediana
+de cinco recargas, sem prometer desempenho em outros dispositivos.
 
 ## Limitações
 
@@ -47,7 +75,7 @@ flowchart TD
     D("Catálogo, busca e projeção<br/>src/places.ts")
     L("Contornos geográficos<br/>src/land.json")
     I -->|"monta a interface"| UI
-    UI -->|"envia lugares e rota"| MAP
+    UI -->|"envia lugares, rota e centro do resultado único"| MAP
     UI -->|"filtra eventos e lugares"| D
     MAP -->|"projeta coordenadas"| D
     MAP -->|"desenha contornos"| L
@@ -63,7 +91,7 @@ Código e dados: [`src/main.tsx`](src/main.tsx) · [`src/App.tsx`](src/App.tsx) 
 
 A interface usa React e TypeScript, com Vite para desenvolvimento e build. A lógica do domínio fica em módulos de `src/`, separados da interface, e os testes em `tests/`.
 
-As fontes e licenças estão em [docs/FONTES.md](docs/FONTES.md). A licença do código está em [LICENSE](LICENSE). O fluxo em `.github/workflows/ci.yml` executa testes e build em pushes e pull requests.
+As fontes e licenças estão em [docs/FONTES.md](docs/FONTES.md). A licença do código está em [LICENSE](LICENSE). O fluxo em `.github/workflows/ci.yml` executa testes, build, auditoria, Chromium e validação do ZIP extraído em pushes e pull requests.
 
 ## Código e roteiro de estudo
 
